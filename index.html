@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0b09">
+<title>Château de Popeye : maquette 3D</title>
+<meta name="claude:search" content="Maquette 3D navigable d'un château fort imaginaire au bord d'un fleuve, au soleil couchant : on s'y promène à pied ou en vol comme dans un jeu de construction, au joystick sur téléphone en paysage ou au clavier. On pousse les portes, on entre dans les salles, on parcourt des cartes postales et une visite guidée tirée du storyboard. Pierre grise, toits d'ardoise, forêts de pins, rizières et montagne.">
+<script type="importmap">
+{
+	"imports": {
+		"three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+		"three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+		"three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/src/index.js"
+	}
+}
+</script>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="vue"></canvas>
+
+<!-- chargement -->
+<div id="accueil">
+	<div class="carton">
+		<h1>Château de Popeye</h1>
+		<p class="sous">Maquette 3D navigable, tirée des plans (source unique : spec.py)</p>
+		<div class="barre"><div id="progres"></div></div>
+		<p id="etat">Chargement…</p>
+		<button id="entrer" disabled>Entrer</button>
+		<div class="aide-courte">
+			<p><b>Téléphone en paysage.</b> Pouce gauche : se déplacer. Glisser ailleurs : regarder.</p>
+			<p>▲ sauter (deux fois : voler), ▼ descendre. Toucher une porte : l'ouvrir ou la fermer.</p>
+			<p class="clavier">Clavier : ZQSD ou WASD, Espace / Maj, F voler, E porte, souris : regarder.</p>
+		</div>
+	</div>
+</div>
+
+<!-- interface de jeu -->
+<div id="hud" hidden>
+	<div id="haut-gauche">
+		<button id="b-menu" class="rond" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+		<button id="b-mode" class="pilule" aria-label="Changer de mode"><span id="mode-txt">Marche</span></button>
+	</div>
+	<div id="haut-centre"><span id="lieu"></span></div>
+	<div id="haut-droite">
+		<div id="boussole"><div id="aiguille"></div><span>N</span></div>
+		<button id="b-plein" class="rond" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+	</div>
+
+	<div id="zone-joy"><div id="joy-socle"><div id="joy-bouton"></div></div></div>
+	<div id="fleches">
+		<button id="b-action" class="action" hidden>Ouvrir</button>
+		<button id="b-haut" class="fleche" aria-label="Monter"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+		<button id="b-bas" class="fleche" aria-label="Descendre"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+	</div>
+	<div id="viseur"></div>
+	<div id="message"></div>
+</div>
+
+<!-- menu -->
+<div id="menu" hidden>
+	<div class="panneau">
+		<div class="onglets">
+			<button data-onglet="cartes" class="actif">Cartes postales</button>
+			<button data-onglet="salles">Salles</button>
+			<button data-onglet="visite">Visite guidée</button>
+			<button data-onglet="reglages">Réglages</button>
+			<button id="b-fermer" class="rond" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+		</div>
+		<div id="o-cartes" class="onglet grille"></div>
+		<div id="o-salles" class="onglet liste" hidden></div>
+		<div id="o-visite" class="onglet liste" hidden></div>
+		<div id="o-reglages" class="onglet reglages" hidden></div>
+	</div>
+</div>
+
+<!-- carte postale -->
+<div id="carte" hidden>
+	<div id="cadre"><img id="carte-ia" alt=""></div>
+	<div id="carte-legende"><b id="carte-titre"></b><span id="carte-note"></span></div>
+	<div id="carte-boutons">
+		<button id="b-ia" class="pilule" hidden>Image d'ambiance</button>
+		<button id="b-reprendre" class="pilule">Explorer d'ici</button>
+		<button id="b-carte-fermer" class="pilule">Retour</button>
+	</div>
+</div>
+
+<div id="portrait"><div><svg viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M38 20a14 14 0 0 1-6 18M32 38l1-5 4 2"/></svg><p>Tournez le téléphone en paysage</p><button id="b-portrait" class="pilule">Continuer quand même</button></div></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

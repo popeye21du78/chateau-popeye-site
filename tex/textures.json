@@ -1,0 +1,10 @@
+{
+ "pierre": 4.0,
+ "ardoise": 2.0,
+ "pave": 4.0,
+ "herbe": 6.0,
+ "roche": 24.0,
+ "bois": 2.0,
+ "enduit": 3.0,
+ "eau": 40.0
+}

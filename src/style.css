@@ -1,0 +1,140 @@
+/* Chateau de Popeye : interface du site 3D (mobile en paysage d'abord) */
+:root {
+	--or: #e8c27a;
+	--or-fonce: #b8893a;
+	--encre: #f4ecdf;
+	--fond: rgba(18, 14, 10, 0.62);
+	--fond-plein: #14100c;
+	--sg: env(safe-area-inset-left, 0px);
+	--sd: env(safe-area-inset-right, 0px);
+	--sh: env(safe-area-inset-top, 0px);
+	--sb: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+	margin: 0; height: 100%; overflow: hidden; background: #0d0b09; color: var(--encre);
+	font: 15px/1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+canvas#vue { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- accueil */
+#accueil {
+	position: fixed; inset: 0; display: grid; place-items: center; z-index: 30;
+	background: radial-gradient(ellipse at 30% 20%, #3a2a18 0%, #14100c 60%, #0b0907 100%);
+}
+#accueil .carton { width: min(560px, 88vw); text-align: center; padding: 18px; }
+#accueil h1 { font-weight: 400; font-size: clamp(28px, 6vw, 46px); letter-spacing: 0.04em; margin: 0 0 4px; color: var(--or); }
+#accueil .sous { margin: 0 0 18px; opacity: 0.75; font-style: italic; }
+.barre { height: 3px; background: rgba(255, 255, 255, 0.12); border-radius: 2px; overflow: hidden; }
+#progres { height: 100%; width: 0; background: linear-gradient(90deg, var(--or-fonce), var(--or)); transition: width 0.2s; }
+#etat { font-size: 13px; opacity: 0.7; min-height: 1.4em; margin: 8px 0 14px; }
+#entrer {
+	padding: 10px 34px; font-size: 18px; letter-spacing: 0.08em; border-radius: 999px; border: 1px solid var(--or);
+	background: rgba(232, 194, 122, 0.12); color: var(--or);
+}
+#entrer:disabled { opacity: 0.35; cursor: default; }
+.aide-courte { margin-top: 16px; font-size: 13px; opacity: 0.72; }
+.aide-courte p { margin: 4px 0; }
+@media (pointer: coarse) { .aide-courte .clavier { display: none; } }
+
+/* ---------------------------------------------------------------- HUD */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#hud button, #zone-joy { pointer-events: auto; touch-action: none; }
+.rond {
+	width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: var(--fond);
+	display: grid; place-items: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.pilule {
+	height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: var(--fond);
+	backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); letter-spacing: 0.03em;
+}
+#haut-gauche { position: absolute; top: calc(10px + var(--sh)); left: calc(12px + var(--sg)); display: flex; gap: 8px; align-items: center; }
+#haut-droite { position: absolute; top: calc(10px + var(--sh)); right: calc(12px + var(--sd)); display: flex; gap: 8px; align-items: center; }
+#haut-centre { position: absolute; top: calc(14px + var(--sh)); left: 50%; transform: translateX(-50%); text-align: center; }
+#lieu { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--fond); opacity: 0.9; white-space: nowrap; }
+#lieu:empty { display: none; }
+#boussole {
+	width: 44px; height: 44px; border-radius: 50%; background: var(--fond); border: 1px solid rgba(255, 255, 255, 0.18);
+	position: relative; display: grid; place-items: center; font-size: 11px;
+}
+#boussole span { position: absolute; top: 2px; left: 0; right: 0; text-align: center; color: var(--or); }
+#aiguille { position: absolute; left: 50%; top: 50%; width: 2px; height: 30px; margin: -15px 0 0 -1px; background: linear-gradient(var(--or) 50%, rgba(255, 255, 255, 0.35) 50%); border-radius: 1px; }
+
+/* joystick : il apparait sous le pouce, n'importe ou dans la moitie gauche */
+#zone-joy { position: absolute; left: 0; bottom: 0; width: 42%; height: 72%; }
+#joy-socle {
+	position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.28); background: rgba(10, 8, 6, 0.22); left: 110px; top: 70%;
+	opacity: 0.55; transition: opacity 0.15s;
+}
+#joy-socle.actif { opacity: 1; transition: none; }
+#joy-bouton {
+	position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%;
+	background: radial-gradient(circle at 40% 35%, rgba(255, 240, 210, 0.9), rgba(232, 194, 122, 0.7)); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+@media (pointer: fine) { #zone-joy, #fleches .fleche { display: none; } }
+
+#fleches { position: absolute; right: calc(18px + var(--sd)); bottom: calc(16px + var(--sb)); display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.fleche {
+	width: 74px; height: 74px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.3); background: rgba(18, 14, 10, 0.45);
+	display: grid; place-items: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.fleche svg { width: 34px; height: 34px; stroke-width: 2.5; }
+.fleche.appui { background: rgba(232, 194, 122, 0.45); border-color: var(--or); }
+.action {
+	min-width: 96px; height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--or); background: rgba(40, 28, 14, 0.75);
+	color: var(--or); font-size: 16px; letter-spacing: 0.05em; margin-bottom: 4px;
+}
+#viseur { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 3px rgba(0, 0, 0, 0.6); }
+#message {
+	position: absolute; left: 50%; bottom: calc(22px + var(--sb)); transform: translateX(-50%); max-width: 56vw; text-align: center;
+	padding: 6px 14px; border-radius: 10px; background: var(--fond); font-size: 14px; opacity: 0; transition: opacity 0.4s;
+}
+#message.vu { opacity: 1; }
+
+/* ---------------------------------------------------------------- menu */
+#menu { position: fixed; inset: 0; z-index: 20; background: rgba(8, 6, 4, 0.55); display: grid; place-items: center; }
+#menu .panneau {
+	width: min(1100px, calc(100vw - 24px - var(--sg) - var(--sd))); height: calc(100vh - 24px - var(--sh) - var(--sb)); height: calc(100dvh - 24px);
+	background: rgba(20, 16, 12, 0.94); border: 1px solid rgba(232, 194, 122, 0.25); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+}
+.onglets { display: flex; gap: 4px; padding: 8px 8px 0; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.onglets button:not(.rond) { background: none; border: 0; padding: 10px 14px; border-bottom: 2px solid transparent; opacity: 0.7; white-space: nowrap; }
+.onglets button.actif { opacity: 1; border-bottom-color: var(--or); color: var(--or); }
+.onglets .rond { margin-left: auto; width: 38px; height: 38px; }
+.onglet { flex: 1; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-rows: max-content; gap: 10px; align-content: start; }
+.vignette { background: #000; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; padding: 0; text-align: left; display: flex; flex-direction: column; min-height: max-content; }
+.vignette .img { width: 100%; aspect-ratio: 16 / 9; flex: none; background: #2a2018 center / cover no-repeat; position: relative; }
+.vignette .img i { position: absolute; right: 6px; top: 6px; font-style: normal; font-size: 11px; background: rgba(232, 194, 122, 0.9); color: #1a120a; border-radius: 999px; padding: 1px 7px; }
+.vignette .t { display: block; padding: 6px 8px 8px; font-size: 13px; line-height: 1.25; }
+.vignette .t b { color: var(--or); font-weight: 400; margin-right: 6px; }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.ligne { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); }
+.ligne b { color: var(--or); font-weight: 400; margin-right: 8px; }
+.ligne small { display: block; opacity: 0.65; margin-top: 2px; }
+.ligne.inactif { opacity: 0.45; }
+.reglages label { display: flex; align-items: center; gap: 10px; padding: 8px 4px; }
+.reglages select, .reglages input { font: inherit; }
+
+/* ---------------------------------------------------------------- carte postale */
+#carte { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+#cadre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.92); }
+#carte-ia { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; display: block; }
+#carte-ia.vu { opacity: 1; }
+#carte-legende {
+	position: absolute; left: calc(16px + var(--sg)); bottom: calc(12px + var(--sb)); max-width: 60vw; font-size: 14px;
+	text-shadow: 0 1px 3px #000; display: flex; flex-direction: column; gap: 2px;
+}
+#carte-legende b { color: var(--or); font-weight: 400; font-size: 16px; }
+#carte-legende span { opacity: 0.8; font-style: italic; }
+#carte-boutons { position: absolute; right: calc(16px + var(--sd)); bottom: calc(12px + var(--sb)); display: flex; gap: 8px; pointer-events: auto; }
+
+/* ---------------------------------------------------------------- portrait */
+#portrait { position: fixed; inset: 0; z-index: 40; background: #0d0b09; display: none; place-items: center; text-align: center; }
+#portrait svg { width: 64px; height: 64px; stroke: var(--or); stroke-width: 1.5; }
+@media (orientation: portrait) and (pointer: coarse) { body:not(.portrait-ok) #portrait { display: grid; } }

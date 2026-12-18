@@ -1,0 +1,467 @@
+[
+ {
+  "id": "PI-01",
+  "titre": "La Couronne : salle de festin et de bal (K3)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    53,
+    107,
+    -19,
+    15
+   ]
+  },
+  "portes": [
+   {
+    "x": 60.0,
+    "y": 16.5,
+    "z": 210.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 3.0,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 100.0,
+    "y": 16.5,
+    "z": 210.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 3.0,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 100.0,
+    "y": -20.5,
+    "z": 210.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 3.0,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 60.0,
+    "y": -20.5,
+    "z": 210.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 3.0,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 51.5,
+    "y": -14.0,
+    "z": 210.03,
+    "largeur": 3.4,
+    "hauteur": 5.47,
+    "epaisseur": 3.0,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "F3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 51.5,
+    "y": -2.0,
+    "z": 210.03,
+    "largeur": 3.4,
+    "hauteur": 5.47,
+    "epaisseur": 3.0,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "F3",
+    "vers": "",
+    "code": "4.8-K3"
+   },
+   {
+    "x": 51.5,
+    "y": 10.0,
+    "z": 210.03,
+    "largeur": 3.4,
+    "hauteur": 5.47,
+    "epaisseur": 3.0,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "F3",
+    "vers": "",
+    "code": "4.8-K3"
+   }
+  ],
+  "fichier": "interieurs/pi-01.glb.txt",
+  "taille": 95608,
+  "emprise": [
+   50.0,
+   110.0,
+   -22.0,
+   18.0
+  ],
+  "sol": 210.0,
+  "haut": 238.0,
+  "top": 262.0,
+  "lampes": [
+   [
+    60.0,
+    -3.5,
+    223.45
+   ],
+   [
+    70.0,
+    -3.5,
+    223.45
+   ],
+   [
+    80.0,
+    -3.5,
+    223.45
+   ],
+   [
+    90.0,
+    -3.5,
+    223.45
+   ],
+   [
+    100.0,
+    -3.5,
+    223.45
+   ]
+  ],
+  "triangles": 6672
+ },
+ {
+  "id": "PI-02",
+  "titre": "Salle du trône (K1)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    13.0,
+    147.0,
+    -47.0,
+    42.0
+   ]
+  },
+  "portes": [],
+  "fichier": "interieurs/pi-02.glb.txt",
+  "taille": 268536,
+  "emprise": [
+   10.0,
+   150.0,
+   -50.0,
+   45.0
+  ],
+  "sol": 100.0,
+  "haut": 135.0,
+  "top": 135.0,
+  "lampes": [
+   [
+    43.75,
+    -2.5,
+    121.75
+   ],
+   [
+    58.25,
+    -2.5,
+    121.75
+   ],
+   [
+    72.75,
+    -2.5,
+    121.75
+   ],
+   [
+    87.25,
+    -2.5,
+    121.75
+   ],
+   [
+    101.75,
+    -2.5,
+    121.75
+   ],
+   [
+    116.25,
+    -2.5,
+    121.75
+   ],
+   [
+    17.0,
+    -11.0,
+    101.85
+   ],
+   [
+    17.0,
+    6.0,
+    101.85
+   ],
+   [
+    110.5,
+    -36.5,
+    101.85
+   ],
+   [
+    139.0,
+    -36.5,
+    101.85
+   ]
+  ],
+  "triangles": 19560
+ },
+ {
+  "id": "PI-03",
+  "titre": "Salle à manger privée (K2)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    71.5,
+    83.0,
+    15.0,
+    27.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 76.0,
+    "y": 28.75,
+    "z": 175.03,
+    "largeur": 1.4,
+    "hauteur": 2.77,
+    "epaisseur": 2.5,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "F2",
+    "vers": "",
+    "code": "4.8-K2"
+   },
+   {
+    "x": 82.0,
+    "y": 28.75,
+    "z": 175.03,
+    "largeur": 1.4,
+    "hauteur": 2.77,
+    "epaisseur": 2.5,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "F2",
+    "vers": "",
+    "code": "4.8-K2"
+   },
+   {
+    "x": 73.5,
+    "y": 14.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "salon",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-03.glb.txt",
+  "taille": 28464,
+  "emprise": [
+   70.9,
+   83.6,
+   14.4,
+   30.0
+  ],
+  "sol": 175.0,
+  "haut": 180.5,
+  "top": 180.5,
+  "lampes": [
+   [
+    77.25,
+    21.0,
+    179.65
+   ]
+  ],
+  "triangles": 1680
+ },
+ {
+  "id": "PI-04",
+  "titre": "Écritoire au sommet de la tour (7.10)",
+  "forme": "cercle",
+  "interieur": {
+   "cercle": [
+    668.0,
+    -20.0,
+    6.0
+   ]
+  },
+  "portes": [],
+  "fichier": "interieurs/pi-04.glb.txt",
+  "taille": 159676,
+  "emprise": [
+   660.0,
+   676.0,
+   -28.0,
+   -12.0
+  ],
+  "sol": 240.0,
+  "haut": 252.0,
+  "top": 270.0,
+  "lampes": [],
+  "triangles": 11542
+ },
+ {
+  "id": "PI-05",
+  "titre": "Grande bibliothèque : travées types B20 à B22",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    645,
+    691,
+    25.5,
+    64.5
+   ]
+  },
+  "portes": [],
+  "fichier": "interieurs/pi-05.glb.txt",
+  "taille": 35128,
+  "emprise": [
+   642.0,
+   694.0,
+   22.5,
+   67.5
+  ],
+  "sol": 142.0,
+  "haut": 175.0,
+  "top": 205.0,
+  "lampes": [],
+  "triangles": 2280
+ },
+ {
+  "id": "PI-06",
+  "titre": "Rotonde de lecture (7.9)",
+  "forme": "cercle",
+  "interieur": {
+   "cercle": [
+    668.0,
+    -20.0,
+    24.0
+   ]
+  },
+  "portes": [
+   {
+    "x": 668.0,
+    "y": -45.5,
+    "z": 142.03,
+    "largeur": 20.0,
+    "hauteur": 31.97,
+    "epaisseur": 3.0,
+    "nx": 0.0,
+    "ny": -1.0,
+    "tx": -1.0,
+    "ty": -0.0,
+    "forme": "arc",
+    "type": "A20",
+    "vers": "",
+    "code": "7.9"
+   },
+   {
+    "x": 668.0,
+    "y": 5.5,
+    "z": 142.03,
+    "largeur": 20.0,
+    "hauteur": 31.97,
+    "epaisseur": 3.0,
+    "nx": -0.0,
+    "ny": 1.0,
+    "tx": 1.0,
+    "ty": 0.0,
+    "forme": "arc",
+    "type": "A20",
+    "vers": "",
+    "code": "7.9"
+   }
+  ],
+  "fichier": "interieurs/pi-06.glb.txt",
+  "taille": 522744,
+  "emprise": [
+   641.0,
+   695.0,
+   -47.0,
+   7.0
+  ],
+  "sol": 142.0,
+  "haut": 218.0,
+  "top": 228.0,
+  "lampes": [],
+  "triangles": 38562
+ },
+ {
+  "id": "scala",
+  "titre": "Scala regia du donjon",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    21.0,
+    136.0,
+    -47,
+    -39
+   ]
+  },
+  "portes": [],
+  "fichier": "interieurs/scala.glb.txt",
+  "taille": 68156,
+  "emprise": [
+   21.0,
+   136.0,
+   -50,
+   -38.4
+  ],
+  "sol": 40,
+  "haut": 49.0,
+  "top": 49.0,
+  "lampes": [],
+  "triangles": 4464
+ }
+]
