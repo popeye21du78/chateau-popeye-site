@@ -48,7 +48,7 @@ export class Soleil {
 		l.castShadow = true;
 		l.shadow.mapSize.set(q.ombre, q.ombre);
 		l.shadow.bias = -0.00015;
-		l.shadow.radius = q.mobile ? 1 : 2;
+		l.shadow.radius = q.mobile ? 1.5 : 2;      // bords d'ombre adoucis (5 echantillons quel que soit le rayon)
 		const c = l.shadow.camera; c.near = 1; c.far = 7000;
 		scene.add(l, l.target);
 		this.R = 200; this.taille = q.ombre;

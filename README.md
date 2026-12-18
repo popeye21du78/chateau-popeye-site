@@ -6,7 +6,7 @@ Site statique (Three.js), servi par GitHub Pages : https://popeye21du78.github.i
 - Téléphone en paysage : pouce gauche pour marcher (au bord : courir), glisser ailleurs pour regarder,
   ▲ sauter (deux fois : voler, puis maintenir pour monter), ▼ descendre, toucher une porte pour l'ouvrir.
 - Clavier : ZQSD ou WASD, souris pour regarder, Espace, Maj, F voler, E porte, Échap menu.
-- Menu : 20 cartes postales, salles intérieures, visite guidée, réglages (qualité, sensibilité).
+- Menu : 20 cartes postales, salles intérieures, visite guidée, réglages (netteté de l'image, qualité, sensibilité).
 
 Ce dépôt ne contient que le site publié. Les données (`data/`, `tex/`) sont générées depuis la source du projet,
 tenue à part ; ne pas les modifier à la main.

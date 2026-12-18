@@ -17,24 +17,31 @@ const dpr = Math.min(devicePixelRatio || 1, 3);
 
 // ------------------------------------------------------------------ qualite
 const NIVEAUX = {
-	basse: { mobile: true, pr: 1.0, prMax: 1.25, ombre: 1024, ciel: 256, reflets: 0, lampes: 3, aniso: 2 },
-	moyenne: { mobile: true, pr: Math.min(dpr, 1.5), prMax: Math.min(dpr, 2), ombre: 2048, ciel: 512, reflets: 0, lampes: 4, aniso: 4 },
+	basse: { mobile: true, pr: Math.min(dpr, 1.25), prMax: Math.min(dpr, 1.5), ombre: 1024, ciel: 256, reflets: 0, lampes: 3, aniso: 2 },
+	moyenne: { mobile: true, pr: Math.min(dpr, 2), prMax: Math.min(dpr, 2), ombre: 2048, ciel: 512, reflets: 0, lampes: 4, aniso: 4 },
 	haute: { mobile: false, pr: Math.min(dpr, 2), prMax: Math.min(dpr, 2), ombre: 4096, ciel: 1024, reflets: 1024, lampes: 6, aniso: 8 },
 };
 let niveau = params.get('q') || stock.lire('qualite', 'auto');
 if (!NIVEAUX[niveau]) niveau = tactile ? 'moyenne' : 'haute';
 const Q = NIVEAUX[niveau];
 const FOV_LIBRE = tactile ? 66 : 62;
+// nettete de l'image : automatique (definition ajustee a la fluidite), haute (x2 fixe), maximale (definition de l'ecran)
+const NETTETE = { auto: 0, haute: Math.min(dpr, 2), max: dpr };
+let nettete = stock.lire('nettete', 'auto'); if (!(nettete in NETTETE)) nettete = 'auto';
 
 // ------------------------------------------------------------------ rendu
 const canvas = $('vue');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: params.has('capture') });
-let pr = Q.pr; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false);
+let pr = NETTETE[nettete] || Q.pr;
+// taille du canevas telle que la page l'affiche (sur iPhone, innerHeight et 100dvh different : image etiree, donc floue)
+const largeur = () => canvas.clientWidth || innerWidth, hauteur = () => canvas.clientHeight || innerHeight;
+function appliquerResolution(n) { pr = n; renderer.setPixelRatio(pr); renderer.setSize(largeur(), hauteur(), false); }
+appliquerResolution(pr);
 renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0xd9a070, 0.00008);
-const camera = new THREE.PerspectiveCamera(FOV_LIBRE, innerWidth / innerHeight, 0.2, 16000);
+const camera = new THREE.PerspectiveCamera(FOV_LIBRE, largeur() / hauteur(), 0.2, 16000);
 camera.rotation.order = 'YXZ';
 
 // ------------------------------------------------------------------ chargement
@@ -139,7 +146,8 @@ function basculerVol() {
 const rc = new THREE.Raycaster();
 function toucher(x, y) {
 	if (M.real.actif()) return;
-	rc.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -y / innerHeight * 2 + 1), camera);
+	const b = canvas.getBoundingClientRect();
+	rc.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, -(y - b.top) / b.height * 2 + 1), camera);
 	const o = M.portes.viser(rc.ray, 9);
 	if (o) actionner(o);
 }
@@ -160,6 +168,7 @@ function fermerMenu() { if ($('menu').hidden) { if (M.real.actif()) quitterCarte
 function onglet(n) {
 	document.querySelectorAll('.onglets [data-onglet]').forEach(b => b.classList.toggle('actif', b.dataset.onglet === n));
 	for (const k of ['cartes', 'salles', 'visite', 'reglages']) $('o-' + k).hidden = k !== n;
+	if (n === 'reglages') majInfo();
 }
 document.querySelectorAll('.onglets [data-onglet]').forEach(b => b.addEventListener('click', () => onglet(b.dataset.onglet)));
 
@@ -194,11 +203,15 @@ function construireMenu() {
 	}
 	const r = $('o-reglages');
 	r.innerHTML = `
+		<label>Netteté de l'image <select id="r-n"><option value="auto">automatique (fluidité d'abord)</option><option value="haute">haute (× 2)</option><option value="max">maximale (définition de l'écran)</option></select></label>
+		<p id="r-info" style="opacity:.7;font-size:13px;margin:0"></p>
 		<label>Qualité <select id="r-q"><option value="auto">automatique</option><option value="basse">basse</option><option value="moyenne">moyenne</option><option value="haute">haute</option></select> <small>(recharge la page)</small></label>
 		<label>Sensibilité du regard <input id="r-s" type="range" min="0.4" max="2.2" step="0.05"></label>
 		<label><input id="r-i" type="checkbox"> Inverser le regard vertical</label>
 		<p style="opacity:.7;font-size:13px">Pouce gauche : se déplacer (au bord : courir). Glisser ailleurs : regarder. ▲ : sauter, deux fois vite : voler. En vol : ▲ monter, ▼ descendre ; posé au sol, on remarche. Toucher une porte, ou le bouton « Ouvrir » : ouvrir et fermer.</p>
 		<p style="opacity:.55;font-size:12px">Source : ${M.json.source?.commit || ''}. Données : maquette exportée de spec.py (château ${M.json.chateau.triangles.toLocaleString('fr-FR')} triangles, terrain ${M.json.terrain.nx} × ${M.json.terrain.ny}, ${M.salles.liste.length} salles).</p>`;
+	$('r-n').value = nettete;
+	$('r-n').addEventListener('change', e => { nettete = e.target.value; stock.ecrire('nettete', nettete); plancher = 0; essai = null; appliquerResolution(NETTETE[nettete] || Q.pr); });
 	$('r-q').value = stock.lire('qualite', 'auto');
 	$('r-q').addEventListener('change', e => { stock.ecrire('qualite', e.target.value); location.reload(); });
 	$('r-s').value = M.ctrl.sensi; $('r-s').addEventListener('input', e => { M.ctrl.sensi = +e.target.value; stock.ecrire('sensi', e.target.value); });
@@ -284,7 +297,7 @@ function libre(p) {
 
 // ------------------------------------------------------------------ boucle
 const horloge = new THREE.Timer(); horloge.connect?.(document);
-let ema = 16.7, chrono = 0, bonnes = 0, salleAvant = null;
+let ema = 16.7, chrono = 0, bonnes = 0, salleAvant = null, essai = null, plancher = 0, plancherT = 0;
 const loin = new THREE.Vector3(1e9, 1e9, 1e9), moinsLoin = new THREE.Vector3(-1e9, -1e9, -1e9);
 const dirCam = new THREE.Vector3(), centreOmbre = new THREE.Vector3();
 
@@ -356,22 +369,33 @@ function boucle() {
 
 }
 
-// resolution dynamique : viser 50 images/s et plus. Appelee avant le rendu : redimensionner le canevas l'efface,
-// et un changement fait apres le rendu montrerait une image noire.
+// resolution dynamique, appelee avant le rendu (redimensionner le canevas l'efface : apres le rendu, image noire).
+// Telephone : viser au moins 30 images/s, ordinateur 50. Un telephone plafonne a 30 images/s (economie d'energie)
+// ne gagne rien a baisser la definition : si une baisse n'accelere pas le rendu, on revient et on ne descend plus.
+function majInfo() { const i = $('r-info'); if (i) i.textContent = `Image : ${renderer.domElement.width} × ${renderer.domElement.height} pixels (× ${pr.toFixed(2)}), ${Math.round(1000 / ema)} images/s`; }
+const SEUIL = tactile ? { baisser: 38, monter: 26 } : { baisser: 24, monter: 18 };
+const PR_MIN = tactile ? Math.min(dpr, 1) : 0.75;
 function resolution(dt) {
 	ema = ema * 0.94 + dt * 1000 * 0.06; chrono += dt;
 	if (chrono <= 1 || params.has('capture')) return;
 	chrono = 0;
-	let n = pr;
-	if (ema > 24 && pr > 0.6) { n = Math.max(pr * 0.85, 0.6); bonnes = 0; }
-	else if (ema < 18 && pr < Q.prMax) { if (++bonnes >= 3) { n = Math.min(pr * 1.08, Q.prMax); bonnes = 0; } }
+	if (!$('menu').hidden) majInfo();
+	if (NETTETE[nettete]) { if (pr !== NETTETE[nettete]) appliquerResolution(NETTETE[nettete]); return; }
+	if (essai) {        // deux secondes apres une baisse : a-t-elle accelere le rendu ?
+		if (++essai.s < 2) return;
+		if (ema > essai.ema * 0.9) { plancher = essai.avant; plancherT = 30; appliquerResolution(essai.avant); }      // revu dans 30 s
+		essai = null; return;
+	}
+	if (plancherT > 0 && --plancherT === 0) plancher = 0;
+	const bas = Math.max(PR_MIN, plancher);
+	if (ema > SEUIL.baisser && pr > bas) { essai = { avant: pr, ema, s: 0 }; appliquerResolution(Math.max(pr * 0.85, bas)); bonnes = 0; }
+	else if (ema < SEUIL.monter && pr < Q.prMax) { if (++bonnes >= 3) { appliquerResolution(Math.min(pr * 1.1, Q.prMax)); bonnes = 0; } }
 	else bonnes = 0;
-	if (n !== pr) { pr = n; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); }
 }
 
 addEventListener('resize', () => {
-	renderer.setSize(innerWidth, innerHeight, false);
-	camera.aspect = innerWidth / innerHeight;
+	renderer.setSize(largeur(), hauteur(), false);
+	camera.aspect = largeur() / hauteur();
 	if (M.real?.mode === 'carte') camera.fov = fovPour(M.real.carteCourante.focale);
 	camera.updateProjectionMatrix();
 	if (!$('carte').hidden) dimensionnerCadre();
