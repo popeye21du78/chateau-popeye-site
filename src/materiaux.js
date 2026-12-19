@@ -163,7 +163,7 @@ const EXT = {
 	M4: { tex: 'ardoise', c: lin(0.055, 0.068, 0.09), r: 0.55 },
 	M5: { tex: 'bois', c: lin(0.10, 0.06, 0.035), r: 0.8 },
 	M7: { tex: 'enduit', c: lin(0.45, 0.03, 0.03), r: 0.85 },
-	WIN: { c: lin(0.01, 0.01, 0.012), r: 0.3, em: lin(1.0, 0.5, 0.17), ei: 1.25 },
+	WIN: { c: lin(0.03, 0.04, 0.05), r: 0.14, em: lin(1.0, 0.55, 0.2), ei: 0.07 },    // verre sombre, faible lueur chaude
 	SOL: { tex: 'pave', c: lin(0.34, 0.33, 0.30), r: 0.85, contraste: 0.5 },
 	DARK: { c: lin(0.004, 0.004, 0.004), r: 1.0 },
 	VEG: { tex: 'herbe', c: lin(0.035, 0.08, 0.02), r: 0.9, ech: 0.5 },
@@ -207,8 +207,13 @@ const MAP_DOUX = `
 #endif
 `;
 
+// vitrage au plomb en losanges (maille de 0.42 m) : la vitre se lit comme une fenetre et non comme un aplat
+const PLOMB = 'float h_ = vPosMonde.x + vPosMonde.z; vec2 q_ = fract( vec2( h_ + vPosMonde.y, h_ - vPosMonde.y ) / 0.42 ); float plomb_ = 1.0 - step( 0.06, q_.x ) * step( 0.06, q_.y );';
 export function materiauExterieur(code) {
 	const def = EXT[code] || EXT.M1;
+	if (code === 'WIN') return patcher(standard(def, 1.0), { coupe: true, cle: 'vitre',
+		fragCouleur: `{ ${PLOMB} diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.012 ), plomb_ ); }`,
+		fragEmissif: `{ ${PLOMB} totalEmissiveRadiance *= 1.0 - 0.9 * plomb_; }` });
 	return patcher(standard(def, 1.0), { coupe: true });
 }
 
@@ -224,6 +229,12 @@ bool dansSalle( vec3 p ) {
 }
 `,
 	});
+}
+
+// embrasure des portes de passage (tableaux, arc et seuil) : pierre du chateau, jamais coupee
+export function materiauEmbrasure(code = 'M1') {
+	const m = standard(EXT[code] || EXT.M1, 1.0); m.side = THREE.DoubleSide;
+	return patcher(m, {});
 }
 
 export function materiauBois(env = 1.0) {

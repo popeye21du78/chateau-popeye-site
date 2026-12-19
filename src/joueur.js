@@ -16,6 +16,8 @@ export class Joueur {
 		this.seg = new THREE.Line3(); this.boite = new THREE.Box3();
 		this._a = new THREE.Vector3(); this._b = new THREE.Vector3(); this._c = new THREE.Vector3(); this._d = new THREE.Vector3();
 		this.dernierSur = new THREE.Vector3();
+		this.sain = new THREE.Vector3();           // derniere position hors des volumes pleins
+		this.rayon = new THREE.Ray();
 		this.salle = null;
 	}
 	placer(p, cible) {
@@ -24,7 +26,7 @@ export class Joueur {
 			const d = cible.clone().sub(p);
 			this.lacet = Math.atan2(-d.x, -d.z); this.tangage = Math.atan2(d.y, Math.hypot(d.x, d.z));
 		}
-		this.dernierSur.copy(p);
+		this.dernierSur.copy(p); this.sain.copy(p);
 	}
 	regarder(dx, dy) {
 		this.lacet -= dx; this.tangage = THREE.MathUtils.clamp(this.tangage - dy, -1.5, 1.5);
@@ -63,6 +65,18 @@ export class Joueur {
 		const n = Math.min(Math.ceil(this.vit.length() * dt / 0.25) || 1, 12);
 		for (let i = 0; i < n; i++) this.pas(dt / n);
 		this.salle = this.monde.salles.contenant(this.pos);
+		// filet de securite : jamais dans un volume plein du chateau (on y verrait les murs par l'envers)
+		if (!this.salle && !this.monde.portes.dansTunnel(this.pos, 0.05)) {
+			if (this.dansPlein()) { this.pos.copy(this.sain); this.vit.set(0, 0, 0); this.dernierSur.copy(this.sain); }
+			else this.sain.copy(this.pos);
+		}
+	}
+
+	// l'oeil est-il dans un volume plein ? (le premier triangle au-dessus est vu par-dessous alors qu'il regarde vers le haut)
+	dansPlein() {
+		this.rayon.set(this.pos, this._a.set(0, 1, 0));
+		const h = this.monde.bvh.raycastFirst(this.rayon, THREE.DoubleSide);
+		return !!(h && h.face && h.face.normal.y > 0.2);
 	}
 
 	pas(dt) {
@@ -99,7 +113,7 @@ export class Joueur {
 		const boite = this.boite, r = RAYON, pt = this._a, pc = this._b;
 		const salle = salles.contenant(seg.end);
 		// triangles exterieurs ignores : dans un tunnel de porte ouverte, ou dans le volume interieur de la salle
-		const ignorer = (q) => (portes.tunnels.length && portes.dansTunnel(q, 0.02)) || (salle && salle.dedans.containsPoint(q));
+		const ignorer = (q) => (portes.tunnels.length && portes.ignorerTunnel(q)) || (salle && salle.dedans.containsPoint(q));
 		const cast = (b, filtre) => {
 			boite.makeEmpty(); boite.expandByPoint(seg.start); boite.expandByPoint(seg.end);
 			boite.min.addScalar(-r); boite.max.addScalar(r);
@@ -126,6 +140,21 @@ export class Joueur {
 			if (!o.passage && o.exterieure) continue;           // le volume sombre de la maquette suffit
 			const c = o.centre; if (Math.abs(c.x - seg.end.x) > 6 || Math.abs(c.z - seg.end.z) > 6) continue;
 			this.bloquer(o, seg, r);
+			if (o.fondInt) this.bloquerInterieur(o, seg, r);
+		}
+	}
+
+	// passage ferme vu de la salle : on s'arrete au parement interieur, sans entrer dans l'epaisseur du mur
+	bloquerInterieur(o, seg, r) {
+		const ax = this._c.set(0, 1, 0).cross(o.n).normalize();
+		for (const q of [seg.start, seg.end]) {
+			const rel = q.clone().sub(o.fondInt);
+			const u = rel.dot(ax), y = q.y - o.fondInt.y, nn = rel.dot(o.n);
+			if (Math.abs(u) > o.largeur / 2 + r || y < -r || y > o.hauteur + r) continue;
+			if (nn > -(r + 0.05) && nn < o.epMur + o.ep / 2) {
+				const k = -(r + 0.05) - nn;
+				seg.start.addScaledVector(o.n, k); seg.end.addScaledVector(o.n, k);
+			}
 		}
 	}
 

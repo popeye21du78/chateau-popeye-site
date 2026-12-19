@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { toCreasedNormals, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MeshBVH } from 'three-mesh-bvh';
-import { U, cartographier, materiauInterieur, materiauBois, materiauFer, patcher } from './materiaux.js';
+import { U, cartographier, materiauInterieur, materiauBois, materiauFer, materiauEmbrasure, patcher } from './materiaux.js';
 import { chargerGLB } from './monde.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, z, -y);
@@ -123,6 +123,7 @@ export class Portes {
 	constructor(scene, monde, salles) {
 		this.scene = scene; this.salles = salles; this.liste = []; this.monde = monde;
 		this.matBois = materiauBois(); this.matFer = materiauFer();
+		this.matTableau = materiauEmbrasure('M1'); this.matSeuil = materiauEmbrasure('SOL');
 		this.matNoir = patcher(new THREE.MeshBasicMaterial({ color: 0x050403, side: THREE.BackSide }), {});
 		this.tunnels = [];
 	}
@@ -205,18 +206,40 @@ export class Portes {
 		this.scene.add(g);
 		o.groupe = g; o.ouverte = false; o.angle = 0; o.cible = 0; o.ouvrable = o.ouvrable !== false;
 		o.passage = !!o.salle;
-		// tunnel : volume creuse dans les volumes exterieurs quand la porte est ouverte
+		// tunnel : volume creuse dans les volumes exterieurs quand la porte est ouverte (du seuil, un peu dessous, au haut de la baie)
 		if (o.passage) {
 			const prof = o.ep / 2 + 0.9 + o.epMur + 0.2;
 			const cz = (0.9 - (o.epMur + 0.2 + o.ep / 2)) / 2;
 			const T = new THREE.Matrix4().compose(
-				o.centre.clone().addScaledVector(o.n, cz).add(new THREE.Vector3(0, o.hauteur / 2 + 0.03, 0)),
-				g.quaternion, new THREE.Vector3(o.largeur / 2 - 0.02, o.hauteur / 2, prof / 2 + 0.25));
+				o.centre.clone().addScaledVector(o.n, cz).add(new THREE.Vector3(0, o.hauteur / 2, 0)),
+				g.quaternion, new THREE.Vector3(o.largeur / 2 - 0.02, o.hauteur / 2 + 0.03, prof / 2 + 0.25));
 			o.tunnel = T.clone().invert();
 			o.tunnelMonde = T;
+			o.fondInt = o.centre.clone().addScaledVector(o.n, -o.epMur);       // parement interieur, cote salle
+			this.embrasure(o, g.quaternion, cz, prof / 2 + 0.25);
 		}
 		this.liste.push(o);
 		return o;
+	}
+	// tableaux, arc et seuil de pierre dans l'epaisseur du mur : visibles quand le tunnel creuse les volumes exterieurs
+	embrasure(o, quat, cz, demi) {
+		const l = o.largeur, h = o.hauteur, r = l / 2, hr = o.arc ? Math.max(h - r, 0.1) : h;
+		const z0 = -o.epMur - 0.02, z1 = o.ep / 2 + 0.02, prof = z1 - z0, zc = (z0 + z1) / 2, e = 0.01;
+		const gs = [];
+		for (const s of [-1, 1]) gs.push(new THREE.PlaneGeometry(prof, hr).rotateY(-s * Math.PI / 2).translate(s * (r - e), hr / 2, zc));
+		if (o.arc) {
+			const a = new THREE.CylinderGeometry(r - e, r - e, prof, 18, 1, true, -Math.PI / 2, Math.PI);
+			gs.push(a.rotateX(-Math.PI / 2).translate(0, hr, zc));
+		} else gs.push(new THREE.PlaneGeometry(l, prof).rotateX(Math.PI / 2).translate(0, h - e, zc));
+		const mur = mergeGeometries(gs.map(x => x.toNonIndexed()));
+		const seuil = new THREE.PlaneGeometry(l - 0.02, 2 * demi).rotateX(-Math.PI / 2).translate(0, 0.004, cz).toNonIndexed();
+		const M4 = new THREE.Matrix4().compose(o.centre, quat, new THREE.Vector3(1, 1, 1));
+		const grp = new THREE.Group(); grp.visible = false;
+		for (const [geo, mat] of [[mur, this.matTableau], [seuil, this.matSeuil]]) {
+			geo.applyMatrix4(M4); cartographier(geo); geo.computeVertexNormals();
+			const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; grp.add(m);
+		}
+		this.scene.add(grp); o.embrasure = grp;
 	}
 	basculer(o, depuis) {
 		if (!o.ouvrable) return false;
@@ -241,6 +264,7 @@ export class Portes {
 		for (const o of this.liste) {
 			if (!o.ouvrable || !o.groupe.visible) continue;
 			const c = o.centre.clone().add(new THREE.Vector3(0, 1.0, 0));
+			if (o.fondInt) { const L = new THREE.Line3(c.clone(), o.fondInt.clone().add(new THREE.Vector3(0, 1.0, 0))); L.closestPointToPoint(p, true, c); }
 			const d = c.distanceTo(p); if (d > bd) continue;
 			const v = c.sub(p).normalize(); if (v.dot(dir) < 0.25) continue;
 			best = o; bd = d;
@@ -258,11 +282,17 @@ export class Portes {
 				for (const { pivot, cote } of o.vantaux) pivot.rotation.y = cote * (o.sensOuverture || 1) * e * THREE.MathUtils.degToRad(96);
 			}
 			if (o.passage && o.angle > 0.02) this.tunnels.push({ o, d });
+			if (o.embrasure) o.embrasure.visible = o.passage && o.angle > 0.02 && d < 120;
 		}
 		this.tunnels.sort((a, b) => a.d - b.d);
 		const T = U.uTunnels.value; let k = 0;
 		for (const { o } of this.tunnels) { if (k >= 4) break; T[k++].copy(o.tunnel); }
 		U.uNbTunnels.value = k;
+	}
+	// collisions : triangles exterieurs ignores dans le tunnel, mais jamais au niveau du seuil ou dessous
+	ignorerTunnel(p) {
+		const o = this.dansTunnel(p, 0.02);
+		return !!o && p.y > o.centre.y + 0.02;
 	}
 	// le point est-il dans le tunnel d'une porte ouverte (repere du site)
 	dansTunnel(p, marge = 0) {
