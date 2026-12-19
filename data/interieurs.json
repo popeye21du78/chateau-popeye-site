@@ -126,7 +126,7 @@
    }
   ],
   "fichier": "interieurs/pi-01.glb.txt",
-  "taille": 95608,
+  "taille": 95864,
   "emprise": [
    50.0,
    110.0,
@@ -179,7 +179,7 @@
   },
   "portes": [],
   "fichier": "interieurs/pi-02.glb.txt",
-  "taille": 268536,
+  "taille": 269260,
   "emprise": [
    10.0,
    150.0,
@@ -241,7 +241,7 @@
     101.85
    ]
   ],
-  "triangles": 19560
+  "triangles": 19608
  },
  {
   "id": "PI-03",
@@ -256,38 +256,6 @@
    ]
   },
   "portes": [
-   {
-    "x": 76.0,
-    "y": 28.75,
-    "z": 175.03,
-    "largeur": 1.4,
-    "hauteur": 2.77,
-    "epaisseur": 2.5,
-    "nx": 0,
-    "ny": 1,
-    "tx": 1,
-    "ty": 0,
-    "forme": "arc",
-    "type": "F2",
-    "vers": "",
-    "code": "4.8-K2"
-   },
-   {
-    "x": 82.0,
-    "y": 28.75,
-    "z": 175.03,
-    "largeur": 1.4,
-    "hauteur": 2.77,
-    "epaisseur": 2.5,
-    "nx": 0,
-    "ny": 1,
-    "tx": 1,
-    "ty": 0,
-    "forme": "arc",
-    "type": "F2",
-    "vers": "",
-    "code": "4.8-K2"
-   },
    {
     "x": 73.5,
     "y": 14.7,
@@ -338,7 +306,7 @@
   },
   "portes": [],
   "fichier": "interieurs/pi-04.glb.txt",
-  "taille": 159676,
+  "taille": 171516,
   "emprise": [
    660.0,
    676.0,
@@ -349,7 +317,7 @@
   "haut": 252.0,
   "top": 270.0,
   "lampes": [],
-  "triangles": 11542
+  "triangles": 12430
  },
  {
   "id": "PI-05",
@@ -438,6 +406,1752 @@
   "triangles": 38562
  },
  {
+  "id": "PI-07",
+  "titre": "Salle des gardes du donjon (K1, +55)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    13.0,
+    108.7,
+    -38.7,
+    11.7
+   ]
+  },
+  "portes": [
+   {
+    "x": 24.75,
+    "y": 12.0,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Geole",
+    "code": "refend"
+   },
+   {
+    "x": 58.25,
+    "y": 12.0,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Dortoir des gardes",
+    "code": "refend"
+   },
+   {
+    "x": 91.9,
+    "y": 12.0,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Refectoire des gardes",
+    "code": "refend"
+   },
+   {
+    "x": 109.0,
+    "y": -2.5,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salle d'armes des gardes",
+    "code": "refend"
+   },
+   {
+    "x": 109.0,
+    "y": -28.0,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Chambre de l'officier de garde",
+    "code": "refend"
+   },
+   {
+    "x": 54.75,
+    "y": -39.0,
+    "z": 55.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "Scala regia (cage)",
+    "code": "refend"
+   },
+   {
+    "x": 21.25,
+    "y": -39.0,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Resserre du sud-ouest",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-07.glb.txt",
+  "taille": 173200,
+  "emprise": [
+   10.0,
+   109.3,
+   -39.3,
+   12.3
+  ],
+  "sol": 55.0,
+  "haut": 70.0,
+  "top": 70.0,
+  "lampes": [
+   [
+    43.75,
+    -17.0,
+    56.15
+   ],
+   [
+    58.25,
+    -17.0,
+    56.15
+   ],
+   [
+    72.75,
+    -17.0,
+    56.15
+   ],
+   [
+    87.25,
+    -17.0,
+    56.15
+   ],
+   [
+    43.75,
+    -28.0,
+    65.05
+   ],
+   [
+    58.25,
+    -28.0,
+    65.05
+   ],
+   [
+    72.75,
+    -28.0,
+    65.05
+   ],
+   [
+    87.25,
+    -28.0,
+    65.05
+   ],
+   [
+    43.75,
+    -2.5,
+    65.05
+   ],
+   [
+    58.25,
+    -2.5,
+    65.05
+   ],
+   [
+    72.75,
+    -2.5,
+    65.05
+   ],
+   [
+    87.25,
+    -2.5,
+    65.05
+   ]
+  ],
+  "triangles": 12512
+ },
+ {
+  "id": "PI-08",
+  "titre": "Grande cuisine du pavillon nord (4.12, +40)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    69.8,
+    120.0,
+    47.0,
+    62.0
+   ]
+  },
+  "portes": [
+   {
+    "x": 121.0,
+    "y": 54.5,
+    "z": 40.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 2.0,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.12"
+   },
+   {
+    "x": 80.0,
+    "y": 46.0,
+    "z": 40.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 2.0,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.8-K1"
+   },
+   {
+    "x": 69.5,
+    "y": 54.5,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Escalier de service",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-08.glb.txt",
+  "taille": 97896,
+  "emprise": [
+   69.2,
+   122.0,
+   45.0,
+   64.0
+  ],
+  "sol": 40.0,
+  "haut": 56.0,
+  "top": 56.0,
+  "lampes": [
+   [
+    92.0,
+    54.5,
+    49.85
+   ],
+   [
+    107.0,
+    54.5,
+    49.85
+   ]
+  ],
+  "triangles": 7032
+ },
+ {
+  "id": "PI-09",
+  "titre": "Chapelle : nef et abside (6.8, +80)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    471.5,
+    548.5,
+    -154.5,
+    -135.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 482.5,
+    "y": -134.75,
+    "z": 80.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 1.5,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "6.8"
+   }
+  ],
+  "fichier": "interieurs/pi-09.glb.txt",
+  "taille": 159992,
+  "emprise": [
+   470.0,
+   561.0,
+   -156.0,
+   -134.0
+  ],
+  "sol": 80.0,
+  "haut": 106.0,
+  "top": 106.0,
+  "lampes": [
+   [
+    552.1,
+    -147.5,
+    82.3
+   ],
+   [
+    552.1,
+    -142.5,
+    82.3
+   ],
+   [
+    487.0,
+    -145.0,
+    95.05
+   ],
+   [
+    505.0,
+    -145.0,
+    95.05
+   ],
+   [
+    523.0,
+    -145.0,
+    95.05
+   ],
+   [
+    541.0,
+    -145.0,
+    95.05
+   ]
+  ],
+  "triangles": 11598
+ },
+ {
+  "id": "PI-10",
+  "titre": "Grande armurerie (7.11, +130)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    761.3,
+    808.7,
+    -248.5,
+    -223.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 785.0,
+    "y": -222.75,
+    "z": 130.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 1.5,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "7.11"
+   },
+   {
+    "x": 809.0,
+    "y": -236.0,
+    "z": 130.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Escalier de l'armurerie",
+    "code": "refend"
+   },
+   {
+    "x": 761.0,
+    "y": -236.0,
+    "z": 130.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Atelier du fourbisseur",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-10.glb.txt",
+  "taille": 67404,
+  "emprise": [
+   760.7,
+   809.3,
+   -250.0,
+   -222.0
+  ],
+  "sol": 130.0,
+  "haut": 140.0,
+  "top": 140.0,
+  "lampes": [
+   [
+    773.0,
+    -236.0,
+    136.85
+   ],
+   [
+    785.0,
+    -236.0,
+    136.85
+   ],
+   [
+    797.0,
+    -236.0,
+    136.85
+   ]
+  ],
+  "triangles": 4620
+ },
+ {
+  "id": "PI-11",
+  "titre": "Chambre de tour type : tour d'angle T3 du donjon (+55)",
+  "forme": "cercle",
+  "interieur": {
+   "cercle": [
+    10.0,
+    -50.0,
+    8.0
+   ]
+  },
+  "portes": [
+   {
+    "x": 17.425,
+    "y": -57.425,
+    "z": 55.03,
+    "largeur": 0.4,
+    "hauteur": 0.97,
+    "epaisseur": 5.0,
+    "nx": 0.7071,
+    "ny": -0.7071,
+    "tx": -0.7071,
+    "ty": -0.7071,
+    "forme": "rect",
+    "type": "F1",
+    "vers": "",
+    "code": "4.8-T3-1"
+   },
+   {
+    "x": 2.575,
+    "y": -57.425,
+    "z": 55.03,
+    "largeur": 0.4,
+    "hauteur": 0.97,
+    "epaisseur": 5.0,
+    "nx": -0.7071,
+    "ny": -0.7071,
+    "tx": -0.7071,
+    "ty": 0.7071,
+    "forme": "rect",
+    "type": "F1",
+    "vers": "",
+    "code": "4.8-T3-1"
+   },
+   {
+    "x": 2.575,
+    "y": -42.575,
+    "z": 55.03,
+    "largeur": 0.4,
+    "hauteur": 0.97,
+    "epaisseur": 5.0,
+    "nx": -0.7071,
+    "ny": 0.7071,
+    "tx": 0.7071,
+    "ty": 0.7071,
+    "forme": "rect",
+    "type": "F1",
+    "vers": "",
+    "code": "4.8-T3-1"
+   },
+   {
+    "x": 17.425,
+    "y": -42.575,
+    "z": 55.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 5.0,
+    "nx": 0.7071,
+    "ny": 0.7071,
+    "tx": 0.7071,
+    "ty": -0.7071,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "",
+    "code": "4.8-T3-1"
+   }
+  ],
+  "fichier": "interieurs/pi-11.glb.txt",
+  "taille": 141952,
+  "emprise": [
+   -3.0,
+   23.0,
+   -63.0,
+   -37.0
+  ],
+  "sol": 55.0,
+  "haut": 70.0,
+  "top": 70.0,
+  "lampes": [
+   [
+    10.0,
+    -45.2,
+    56.15
+   ],
+   [
+    5.0,
+    -50.0,
+    60.75
+   ],
+   [
+    15.0,
+    -50.0,
+    60.75
+   ]
+  ],
+  "triangles": 10310
+ },
+ {
+  "id": "PI-12",
+  "titre": "Cabinet des cartes (K2, +165)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    43.8,
+    54.7,
+    15.0,
+    27.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 43.5,
+    "y": 21.1,
+    "z": 165.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Galerie des cartes",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-12.glb.txt",
+  "taille": 29512,
+  "emprise": [
+   43.2,
+   55.3,
+   14.4,
+   30.0
+  ],
+  "sol": 165.0,
+  "haut": 175.0,
+  "top": 175.0,
+  "lampes": [
+   [
+    44.6,
+    23.9,
+    166.15
+   ],
+   [
+    49.25,
+    20.5,
+    171.85
+   ]
+  ],
+  "triangles": 1796
+ },
+ {
+  "id": "PI-13",
+  "titre": "Trésor, salle forte (K2, +165)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    55.3,
+    72.7,
+    -32.5,
+    -20.0
+   ]
+  },
+  "portes": [
+   {
+    "x": 64.0,
+    "y": -19.7,
+    "z": 165.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Vestibule des Princes",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-13.glb.txt",
+  "taille": 30956,
+  "emprise": [
+   54.7,
+   73.3,
+   -35.0,
+   -19.4
+  ],
+  "sol": 165.0,
+  "haut": 175.0,
+  "top": 175.0,
+  "lampes": [
+   [
+    64.0,
+    -26.55,
+    171.85
+   ]
+  ],
+  "triangles": 2008
+ },
+ {
+  "id": "PI-14",
+  "titre": "Grand salon des Princes (K2, +175)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    43.8,
+    116.2,
+    -19.4,
+    14.399999999999999
+   ]
+  },
+  "portes": [
+   {
+    "x": 63.1,
+    "y": 14.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salon du matin",
+    "code": "refend"
+   },
+   {
+    "x": 73.5,
+    "y": 14.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salle a manger privee",
+    "code": "refend"
+   },
+   {
+    "x": 93.15,
+    "y": 14.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Office de la salle a manger",
+    "code": "refend"
+   },
+   {
+    "x": 97.0,
+    "y": -19.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salon des portraits",
+    "code": "refend"
+   },
+   {
+    "x": 82.0,
+    "y": -19.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Cabinet de lecture des Princes",
+    "code": "refend"
+   },
+   {
+    "x": 64.0,
+    "y": -19.7,
+    "z": 175.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salon d'hiver",
+    "code": "refend"
+   },
+   {
+    "x": 43.5,
+    "y": -2.5,
+    "z": 175.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "Galerie des salons",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-14.glb.txt",
+  "taille": 77408,
+  "emprise": [
+   43.2,
+   116.8,
+   -20.0,
+   15.0
+  ],
+  "sol": 175.0,
+  "haut": 190.0,
+  "top": 190.0,
+  "lampes": [
+   [
+    58.0,
+    -2.5,
+    186.05
+   ],
+   [
+    80.0,
+    -2.5,
+    186.05
+   ],
+   [
+    102.0,
+    -2.5,
+    186.05
+   ],
+   [
+    69.0,
+    -2.5,
+    176.15
+   ],
+   [
+    91.0,
+    -2.5,
+    176.15
+   ],
+   [
+    113.0,
+    -2.5,
+    176.15
+   ],
+   [
+    44.6,
+    -18.6,
+    177.45
+   ],
+   [
+    44.6,
+    13.6,
+    177.45
+   ],
+   [
+    115.4,
+    -18.6,
+    177.45
+   ],
+   [
+    115.4,
+    13.6,
+    177.45
+   ]
+  ],
+  "triangles": 5200
+ },
+ {
+  "id": "PI-15",
+  "titre": "Chambre du Prince (K2, +190)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    43.8,
+    54.7,
+    15.0,
+    27.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 43.5,
+    "y": 21.1,
+    "z": 190.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Galerie des Princes",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-15.glb.txt",
+  "taille": 25976,
+  "emprise": [
+   43.2,
+   55.3,
+   14.4,
+   30.0
+  ],
+  "sol": 190.0,
+  "haut": 200.0,
+  "top": 200.0,
+  "lampes": [
+   [
+    49.25,
+    24.0,
+    191.15
+   ],
+   [
+    49.25,
+    21.2,
+    196.85
+   ]
+  ],
+  "triangles": 1536
+ },
+ {
+  "id": "PI-16",
+  "titre": "Chancellerie (K1, +85)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    13.0,
+    50.7,
+    -16.7,
+    11.7
+   ]
+  },
+  "portes": [
+   {
+    "x": 32.0,
+    "y": 12.0,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Bureau des scribes",
+    "code": "refend"
+   },
+   {
+    "x": 51.0,
+    "y": -2.5,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salle du conseil",
+    "code": "refend"
+   },
+   {
+    "x": 32.0,
+    "y": -17.0,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Greffe",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-16.glb.txt",
+  "taille": 48876,
+  "emprise": [
+   10.0,
+   51.3,
+   -17.3,
+   12.3
+  ],
+  "sol": 85.0,
+  "haut": 100.0,
+  "top": 100.0,
+  "lampes": [
+   [
+    28.5,
+    -12.5,
+    86.15
+   ],
+   [
+    28.5,
+    7.5,
+    86.15
+   ],
+   [
+    24.0,
+    -2.5,
+    95.05
+   ],
+   [
+    41.0,
+    -2.5,
+    95.05
+   ]
+  ],
+  "triangles": 3268
+ },
+ {
+  "id": "PI-17",
+  "titre": "Salle du conseil (K1, +85)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    51.3,
+    108.7,
+    -16.7,
+    11.7
+   ]
+  },
+  "portes": [
+   {
+    "x": 62.9,
+    "y": 12.0,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salle des sceaux",
+    "code": "refend"
+   },
+   {
+    "x": 91.9,
+    "y": 12.0,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Bibliotheque de droit",
+    "code": "refend"
+   },
+   {
+    "x": 109.0,
+    "y": -2.5,
+    "z": 85.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "Salle des pas perdus",
+    "code": "refend"
+   },
+   {
+    "x": 101.75,
+    "y": -17.0,
+    "z": 85.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "Antichambre du conseil",
+    "code": "refend"
+   },
+   {
+    "x": 72.75,
+    "y": -17.0,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Archives de la chancellerie",
+    "code": "refend"
+   },
+   {
+    "x": 51.0,
+    "y": -2.5,
+    "z": 85.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Chancellerie",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-17.glb.txt",
+  "taille": 70200,
+  "emprise": [
+   50.7,
+   109.3,
+   -17.3,
+   12.3
+  ],
+  "sol": 85.0,
+  "haut": 100.0,
+  "top": 100.0,
+  "lampes": [
+   [
+    62.0,
+    -10.0,
+    86.15
+   ],
+   [
+    62.0,
+    5.0,
+    86.15
+   ],
+   [
+    98.0,
+    -10.0,
+    86.15
+   ],
+   [
+    98.0,
+    5.0,
+    86.15
+   ],
+   [
+    66.0,
+    -2.5,
+    95.05
+   ],
+   [
+    80.0,
+    -2.5,
+    95.05
+   ],
+   [
+    94.0,
+    -2.5,
+    95.05
+   ]
+  ],
+  "triangles": 4784
+ },
+ {
+  "id": "PI-18",
+  "titre": "Appartement type de la cour : le Chancelier (K1, +136)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    25.3,
+    39.7,
+    -47.0,
+    -32.3
+   ]
+  },
+  "portes": [
+   {
+    "x": 25.0,
+    "y": -39.5,
+    "z": 136.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Degagement de la tour sud-ouest",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-18.glb.txt",
+  "taille": 27488,
+  "emprise": [
+   24.7,
+   40.3,
+   -50.0,
+   -31.7
+  ],
+  "sol": 136.0,
+  "haut": 143.0,
+  "top": 143.0,
+  "lampes": [
+   [
+    29.5,
+    -36.0,
+    137.15
+   ],
+   [
+    32.5,
+    -39.65,
+    140.85
+   ]
+  ],
+  "triangles": 1632
+ },
+ {
+  "id": "PI-19",
+  "titre": "Grande salle des hôtes du pavillon sud (4.13, +40)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    69.8,
+    120.0,
+    -68.0,
+    -52.0
+   ]
+  },
+  "portes": [
+   {
+    "x": 121.0,
+    "y": -60.0,
+    "z": 40.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 2.0,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "4.13"
+   },
+   {
+    "x": 69.5,
+    "y": -60.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Escalier des hotes",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-19.glb.txt",
+  "taille": 100940,
+  "emprise": [
+   69.2,
+   122.0,
+   -70.0,
+   -50.0
+  ],
+  "sol": 40.0,
+  "haut": 56.0,
+  "top": 56.0,
+  "lampes": [
+   [
+    80.0,
+    -60.0,
+    50.05
+   ],
+   [
+    92.0,
+    -60.0,
+    50.05
+   ],
+   [
+    104.0,
+    -60.0,
+    50.05
+   ]
+  ],
+  "triangles": 7220
+ },
+ {
+  "id": "PI-20",
+  "titre": "Chambre d'hôte type : chambre du Héron (4.13, +63)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    69.8,
+    83.2,
+    -68.0,
+    -57.3
+   ]
+  },
+  "portes": [
+   {
+    "x": 76.5,
+    "y": -57.0,
+    "z": 63.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Galerie des hotes",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-20.glb.txt",
+  "taille": 24588,
+  "emprise": [
+   69.2,
+   83.8,
+   -70.0,
+   -56.7
+  ],
+  "sol": 63.0,
+  "haut": 70.0,
+  "top": 70.0,
+  "lampes": [
+   [
+    75.0,
+    -60.95,
+    64.15
+   ],
+   [
+    76.5,
+    -62.65,
+    67.85
+   ]
+  ],
+  "triangles": 1440
+ },
+ {
+  "id": "PI-21",
+  "titre": "Réfectoire des casernes de la citadelle (7.12, +130)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    761.3,
+    808.7,
+    181.5,
+    206.5
+   ]
+  },
+  "portes": [
+   {
+    "x": 809.0,
+    "y": 194.0,
+    "z": 130.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Escalier des casernes de la citadelle",
+    "code": "refend"
+   },
+   {
+    "x": 785.0,
+    "y": 180.75,
+    "z": 130.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 1.5,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "",
+    "code": "7.12"
+   },
+   {
+    "x": 761.0,
+    "y": 194.0,
+    "z": 130.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": -1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Cuisine de la citadelle",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-21.glb.txt",
+  "taille": 80952,
+  "emprise": [
+   760.7,
+   809.3,
+   180.0,
+   208.0
+  ],
+  "sol": 130.0,
+  "haut": 140.0,
+  "top": 140.0,
+  "lampes": [
+   [
+    785.0,
+    200.0,
+    131.15
+   ],
+   [
+    785.0,
+    205.0,
+    131.15
+   ],
+   [
+    773.0,
+    188.5,
+    136.85
+   ],
+   [
+    773.0,
+    199.5,
+    136.85
+   ],
+   [
+    797.0,
+    188.5,
+    136.85
+   ],
+   [
+    797.0,
+    199.5,
+    136.85
+   ]
+  ],
+  "triangles": 5640
+ },
+ {
+  "id": "PI-22",
+  "titre": "Chambrée type des casernes de la citadelle (7.12, +140)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    736.5,
+    760.7,
+    181.5,
+    191.7
+   ]
+  },
+  "portes": [
+   {
+    "x": 748.75,
+    "y": 192.0,
+    "z": 140.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Couloir des casernes de la citadelle",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-22.glb.txt",
+  "taille": 45648,
+  "emprise": [
+   735.0,
+   761.3,
+   180.0,
+   192.3
+  ],
+  "sol": 140.0,
+  "haut": 150.0,
+  "top": 150.0,
+  "lampes": [
+   [
+    748.75,
+    186.6,
+    141.15
+   ],
+   [
+    743.75,
+    186.6,
+    146.85
+   ],
+   [
+    753.75,
+    186.6,
+    146.85
+   ]
+  ],
+  "triangles": 2976
+ },
+ {
+  "id": "PI-23",
+  "titre": "Galerie d'honneur voûtée, de la porte 4.10 à la scala (K1, +40)",
+  "forme": "rect",
+  "interieur": {
+   "rect": [
+    13.0,
+    147.0,
+    -16.7,
+    11.7
+   ]
+  },
+  "portes": [
+   {
+    "x": 24.75,
+    "y": 12.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Cave du nord-ouest",
+    "code": "refend"
+   },
+   {
+    "x": 48.4,
+    "y": 12.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Bucher",
+    "code": "refend"
+   },
+   {
+    "x": 116.25,
+    "y": 12.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Saloir",
+    "code": "refend"
+   },
+   {
+    "x": 135.25,
+    "y": 12.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": 1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Salle du puits",
+    "code": "refend"
+   },
+   {
+    "x": 148.5,
+    "y": 0.0,
+    "z": 40.03,
+    "largeur": 6.0,
+    "hauteur": 8.97,
+    "epaisseur": 3.0,
+    "nx": 1,
+    "ny": 0,
+    "tx": 0,
+    "ty": 1,
+    "forme": "arc",
+    "type": "P1",
+    "vers": "",
+    "code": "4.10"
+   },
+   {
+    "x": 135.25,
+    "y": -17.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Corps de garde de la porte du donjon",
+    "code": "refend"
+   },
+   {
+    "x": 106.4,
+    "y": -17.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Citerne sud",
+    "code": "refend"
+   },
+   {
+    "x": 77.4,
+    "y": -17.0,
+    "z": 40.03,
+    "largeur": 1.6,
+    "hauteur": 2.77,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P2",
+    "vers": "Cellier aux grains",
+    "code": "refend"
+   },
+   {
+    "x": 24.75,
+    "y": -17.0,
+    "z": 40.03,
+    "largeur": 2.4,
+    "hauteur": 4.17,
+    "epaisseur": 0.6,
+    "nx": 0,
+    "ny": -1,
+    "tx": 1,
+    "ty": 0,
+    "forme": "arc",
+    "type": "P3",
+    "vers": "Vestibule de la scala",
+    "code": "refend"
+   }
+  ],
+  "fichier": "interieurs/pi-23.glb.txt",
+  "taille": 139920,
+  "emprise": [
+   10.0,
+   150.0,
+   -17.3,
+   12.3
+  ],
+  "sol": 40.0,
+  "haut": 55.0,
+  "top": 55.0,
+  "lampes": [
+   [
+    51.0,
+    -15.0,
+    42.45
+   ],
+   [
+    51.0,
+    10.0,
+    42.45
+   ],
+   [
+    80.0,
+    -15.0,
+    42.45
+   ],
+   [
+    109.0,
+    -15.0,
+    42.45
+   ],
+   [
+    109.0,
+    10.0,
+    42.45
+   ],
+   [
+    24.75,
+    -2.5,
+    51.05
+   ],
+   [
+    58.25,
+    -2.5,
+    51.05
+   ],
+   [
+    87.25,
+    -2.5,
+    51.05
+   ],
+   [
+    116.25,
+    -2.5,
+    51.05
+   ],
+   [
+    135.25,
+    -2.5,
+    51.05
+   ]
+  ],
+  "triangles": 10118
+ },
+ {
   "id": "scala",
   "titre": "Scala regia du donjon",
   "forme": "rect",
@@ -451,7 +2165,7 @@
   },
   "portes": [],
   "fichier": "interieurs/scala.glb.txt",
-  "taille": 68156,
+  "taille": 76704,
   "emprise": [
    21.0,
    136.0,
@@ -461,7 +2175,118 @@
   "sol": 40,
   "haut": 49.0,
   "top": 49.0,
-  "lampes": [],
-  "triangles": 4464
+  "lampes": [
+   [
+    33.25,
+    -46.7,
+    45.65
+   ],
+   [
+    33.25,
+    -39.3,
+    45.65
+   ],
+   [
+    40.75,
+    -46.7,
+    50.65
+   ],
+   [
+    40.75,
+    -39.3,
+    50.65
+   ],
+   [
+    48.25,
+    -46.7,
+    55.65
+   ],
+   [
+    48.25,
+    -39.3,
+    55.65
+   ],
+   [
+    55.75,
+    -46.7,
+    58.15
+   ],
+   [
+    55.75,
+    -39.3,
+    58.15
+   ],
+   [
+    63.25,
+    -46.7,
+    61.983
+   ],
+   [
+    63.25,
+    -39.3,
+    61.983
+   ],
+   [
+    70.75,
+    -46.7,
+    66.983
+   ],
+   [
+    70.75,
+    -39.3,
+    66.983
+   ],
+   [
+    78.25,
+    -46.7,
+    71.983
+   ],
+   [
+    78.25,
+    -39.3,
+    71.983
+   ],
+   [
+    85.75,
+    -46.7,
+    73.317
+   ],
+   [
+    85.75,
+    -39.3,
+    73.317
+   ],
+   [
+    93.25,
+    -46.7,
+    78.317
+   ],
+   [
+    93.25,
+    -39.3,
+    78.317
+   ],
+   [
+    100.75,
+    -46.7,
+    83.317
+   ],
+   [
+    100.75,
+    -39.3,
+    83.317
+   ],
+   [
+    108.25,
+    -46.7,
+    88.15
+   ],
+   [
+    108.25,
+    -39.3,
+    88.15
+   ]
+  ],
+  "triangles": 4992
  }
 ]
